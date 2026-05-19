@@ -1,0 +1,933 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+    <title>IT Cabinet</title>  
+      
+    <!-- Fonts -->  
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">  
+      
+    <!-- Material Icons -->  
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">  
+  
+    <style>  
+        /* ==========================================================================  
+           CSS VARIABLES (STRICT COLOR PALETTE)  
+           ========================================================================== */  
+        :root {  
+            --color-black: #000000;  
+            --color-white: #FFFFFF;  
+            --color-royal-blue: #4169E1;  
+            
+            /* Light Theme Defaults */  
+            --bg-primary: var(--color-white);  
+            --text-primary: var(--color-black);  
+            --bg-overlay: rgba(255, 255, 255, 0.8);  
+            --bg-secondary: rgba(0, 0, 0, 0.05);   
+            --text-secondary: rgba(0, 0, 0, 0.6);   
+            --border-color: rgba(0, 0, 0, 0.2);
+            --logoo: brightness(0);            
+        }  
+  
+        [data-theme="dark"] {  
+            /* Dark Theme Reversal */  
+            --bg-primary: var(--color-black);  
+            --text-primary: var(--color-white);
+            --logoo: brightness(100);
+            --bg-overlay: rgba(0, 0, 0, 0.8);  
+            --bg-secondary: rgba(255, 255, 255, 0.05);   
+            --text-secondary: rgba(255, 255, 255, 0.6);   
+            --border-color: rgba(255, 255, 255, 0.2);  
+        }  
+  
+        /* ==========================================================================  
+           CSS RESETS & BASE   
+           ========================================================================== */  
+        html, body {  
+            margin: 0;  
+            padding: 0;  
+            width: 100%;  
+            max-width: 100vw;  
+            overflow-x: hidden; /* STRICTLY PREVENTS HORIZONTAL SCROLL */  
+            background-color: var(--bg-primary);  
+            color: var(--text-primary);  
+            font-family: 'Space Grotesk', sans-serif;  
+            font-size: 18px;   
+            line-height: 1.6;  
+            transition: background-color 0.3s ease, color 0.3s ease;  
+        }  
+  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box; /* Ensures padding never adds to element width */  
+        }  
+  
+        h1, h2, h3, h4 {  
+            font-family: 'Syne', sans-serif;  
+            font-weight: 800;  
+            line-height: 1.1;  
+            text-transform: uppercase;  
+        }  
+  
+        h1 { font-size: 34px; margin-bottom: 34px; }   
+        h2 { font-size: 26px; margin-bottom: 21px; }   
+        h3 { font-size: 18px; margin-bottom: 13px; }   
+          
+        p { margin-bottom: 21px; }   
+          
+        a {  
+            color: var(--text-primary);  
+            text-decoration: none;  
+            transition: color 0.3s ease;  
+        }  
+          
+        a:hover {  
+            color: var(--color-royal-blue);  
+        }  
+  
+        img {  
+            max-width: 100%;  
+            height: auto;  
+            display: block;  
+            border-radius: 3px;   
+        }  
+  
+        ::placeholder {  
+            color: var(--text-secondary);  
+            opacity: 1;  
+        }  
+  
+        /* ==========================================================================  
+           LAYOUT & COMPONENTS  
+           ========================================================================== */  
+          
+        /* Navigation */  
+        nav {  
+            position: fixed;  
+            top: 0; left: 0; right: 0;   
+            width: 100%;  
+            display: flex;  
+            justify-content: space-between; /* Locks brand to left, icons to right securely */  
+            align-items: center;  
+            padding: 13px 24px;   
+            background-color: var(--bg-overlay);  
+            backdrop-filter: blur(21px);   
+            -webkit-backdrop-filter: blur(21px);  
+            z-index: 999;   
+            
+            transition: background-color 0.3s ease, border-color 0.3s ease;  
+        }  
+  
+        .nav-brand {  
+            display: flex;  
+            align-items: center;  
+            gap: 13px;   
+            cursor: pointer;  
+            z-index: 2; /* Ensures it stays clickable above absolute elements */  
+        }  
+    
+           .nav-brand img {  
+            width: 55px;   
+            height: 55px;   
+            object-fit: contain;  
+            mix-blend-mode: difference; 
+            filter: var(--logoo);               
+        }  
+  
+        .nav-brand-text {  
+            font-family: 'Syne', sans-serif;  
+            font-size: 18px;   
+            font-weight: 800;  
+            text-transform: uppercase;  
+            white-space: nowrap;  
+        }  
+  
+        .nav-links {  
+            /* Forces absolute dead center for desktop */  
+            position: absolute;  
+            left: 50%;  
+            top: 50%;  
+            transform: translate(-50%, -50%);  
+            display: flex;  
+            gap: 15px;   
+        }  
+  
+        .nav-link {  
+            font-size: 13px;   
+            font-weight: 700;  
+            text-transform: uppercase;  
+            cursor: pointer;  
+        }  
+  
+        .nav-link.active {  
+            color: var(--color-royal-blue);  
+        }  
+  
+        .nav-controls {  
+            display: flex;  
+            align-items: center;  
+            gap: 14px;   
+            z-index: 2;  
+        }  
+  
+        .icon-btn {  
+            background: none;  
+            border: none;  
+            color: var(--text-primary);  
+            cursor: pointer;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            padding: 8px;   
+        }  
+  
+        .icon-btn .material-icons {  
+            font-size: 28px;   
+        }  
+  
+        .hamburger {  
+            display: none !important;   
+        }  
+  
+        /* Buttons */  
+        .btn-primary {  
+            display: inline-block;  
+            background-color: var(--color-royal-blue);  
+            color: var(--color-white) !important;  
+            padding: 21px 55px;   
+            font-size: 13px;   
+            font-weight: 700;  
+            text-transform: uppercase;  
+            border: none;  
+            border-radius: 3px;   
+            cursor: pointer;  
+            transition: opacity 0.3s ease;  
+            text-align: center;  
+            width: fit-content;  
+        }  
+  
+        .btn-primary:hover {  
+            opacity: 0.8;  
+        }  
+  
+        /* Virtual Pages */  
+        main {  
+            padding-top: 144px;   
+        }  
+  
+        .page-section {  
+            display: none;   
+            min-height: 100vh;  
+            animation: fadeIn 0.5s ease forwards;  
+        }  
+  
+        .page-section.active {  
+            display: block;  
+        }  
+  
+        @keyframes fadeIn {  
+            from { opacity: 0; }  
+            to { opacity: 1; }  
+        }  
+  
+        /* Section Layouts */  
+        .container {  
+            width: 100%;  
+            max-width: 1200px;   
+            padding: 0 55px;   
+            margin: 0 auto;  
+        }  
+  
+        .section-padding {  
+            padding-top: 20px;   
+            padding-bottom: 144px;   
+        }  
+  
+        .grid-2 {  
+            display: grid;  
+            grid-template-columns: 1fr 1fr;  
+            gap: 16px;   
+            align-items: center;  
+            width: 100%;  
+        }  
+  
+        .grid-3 {  
+            display: grid;  
+            grid-template-columns: repeat(3, 1fr);  
+            gap: 15px;   
+            width: 100%;  
+        }  
+  
+        /* Content Blocks */  
+        .text-accent {  
+            color: var(--color-royal-blue);  
+        }  
+  
+        .text-muted {  
+            color: var(--text-secondary);  
+        }  
+  
+        .image-wrapper {  
+            position: relative;  
+            overflow: hidden;  
+            border-radius: 5px;   
+            height: 100%;  
+            width: 100%;  
+        }  
+  
+        .image-wrapper img {  
+            width: 100%;  
+            height: 100%;  
+            object-fit: cover;  
+            min-height: 233px; /* Adjusted to prevent extreme heights */  
+            transition: transform 0.8s ease;  
+        }  
+  
+        .image-wrapper:hover img {  
+            transform: scale(1.05);   
+        }  
+  
+        .card {  
+            background-color: var(--bg-secondary);  
+            padding: 15px;   
+            border-radius: 3px;   
+            border: 1px solid var(--border-color);   
+            height: 100%;  
+            transition: background-color 0.3s ease, border-color 0.3s ease;  
+            width: 100%;  
+        }  
+  
+        .card-icon {  
+            font-size: 55px;   
+            color: var(--color-royal-blue);  
+            margin-bottom: 30px;   
+            display: inline-block;  
+        }  
+  
+        /* Scroll Effects */  
+        .scroll-reveal {  
+            opacity: 0;  
+            transform: translateY(55px);   
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);  
+        }  
+  
+        .scroll-reveal.visible {  
+            opacity: 1;  
+            transform: translateY(0);  
+        }  
+  
+        /* Parallax Background Div */  
+        .parallax-window {  
+            height: 377px;   
+            background-attachment: fixed;  
+            background-position: center;  
+            background-repeat: no-repeat;  
+            background-size: cover;  
+            margin: 20px 0;   
+            border-radius: 5px;   
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            position: relative;  
+            width: 100%;  
+        }  
+  
+        .parallax-overlay {  
+            position: absolute;  
+            top: 0; left: 0; right: 0; bottom: 0;  
+            background-color: rgba(0, 0, 0, 0.75);   
+        }  
+  
+        .parallax-content {  
+            position: relative;  
+            z-index: 2;  
+            text-align: center;  
+            padding: 0 20px; /* Stop text from touching edges */  
+        }  
+  
+        .parallax-content, .parallax-content * {  
+            color: #ffffff !important;  
+        }  
+  
+        /* Forms */  
+        .form-group {  
+            margin-bottom: 34px;   
+            width: 100%;  
+        }  
+  
+        .form-control {  
+            width: 100%;  
+            background-color: transparent;  
+            border: 2px solid var(--border-color);   
+            color: var(--text-primary);  
+            padding: 21px;   
+            font-size: 21px;   
+            font-family: inherit;  
+            border-radius: 3px;   
+            outline: none;  
+            transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;  
+        }  
+  
+        .form-control option {  
+            background-color: var(--bg-primary);  
+            color: var(--text-primary);  
+        }  
+  
+        .form-control:focus {  
+            border-color: var(--color-royal-blue);  
+        }  
+  
+        textarea.form-control {  
+            min-height: 233px;   
+            resize: vertical;  
+        }  
+  
+        /* Mobile Menu Fullscreen */  
+        .mobile-menu-overlay {  
+            position: fixed;  
+            top: 0; left: 0; right: 0; bottom: 0;  
+            background-color: var(--bg-overlay);  
+            backdrop-filter: blur(34px);   
+            -webkit-backdrop-filter: blur(34px);  
+            z-index: 1000;  
+            display: flex;  
+            flex-direction: column;  
+            justify-content: center;  
+            align-items: center;  
+            opacity: 0;  
+            pointer-events: none;  
+            transition: opacity 0.4s ease;  
+        }  
+  
+        .mobile-menu-overlay.active {  
+            opacity: 1;  
+            pointer-events: auto;  
+        }  
+  
+        .mobile-menu-close {  
+            position: absolute;  
+            top: 34px; right: 34px;   
+            background: none;  
+            border: none;  
+            color: var(--text-primary);  
+            font-size: 34px;   
+            cursor: pointer;  
+        }  
+  
+        .mobile-nav-links {  
+            display: flex;  
+            flex-direction: column;  
+            align-items: center;  
+            gap: 20px;   
+        }  
+  
+        .mobile-nav-link {  
+            font-family: 'Syne', sans-serif;  
+            font-size: 28px;   
+            font-weight: 800;  
+            text-transform: uppercase;  
+        }  
+  
+        /* ==========================================================================  
+           RESPONSIVE DESIGN (Crucial Fixes applied here)  
+           Changed to 1024px to ensure iPads and landscape phones don't force   
+           3 columns which causes horizontal bursting/scrolling.  
+           ========================================================================== */  
+        @media (max-width: 720px) {  
+            .grid-2, .grid-3 {  
+                grid-template-columns: 1fr; /* Safely collapses to 1 column on all smaller devices */  
+                gap: 15px;   
+            }  
+              
+            .nav-links { display: none; } /* Removes centered links */  
+            .hamburger { display: flex !important; } /* Reveals menu icon on the right */  
+  
+            /* Reduce inner paddings to fit narrow screens */  
+            .container { padding: 0 26px; }   
+            nav { padding: 13px 15px; }  
+            .card { padding: 26px; }  
+              
+            .section-padding { padding-top: 55px; padding-bottom: 89px; }   
+            .parallax-window { height: auto; min-height: 233px; padding: 55px 0; }   
+              
+            /* Responsive readable typography */  
+            h1 { font-size: 32px; margin-bottom: 21px; }   
+            h2 { font-size: 24px; margin-bottom: 16px; }   
+            h3 { font-size: 20px; margin-bottom: 13px; }  
+            p { font-size: 18px; margin-bottom: 21px; }   
+            .text-muted { font-size: 18px; }  
+        }  
+          
+        @media (max-width: 480px) {  
+            h1 { font-size: 24px; }  
+            h2 { font-size: 18px; }  
+            .nav-brand-text { font-size: 16px; } /* Ensures long names fit small mobile headers */  
+        }  
+    
+    </style>  
+</head>  
+<body>  
+  
+    <!-- Desktop Navigation -->  
+    <nav>  
+        <div class="nav-brand" onclick="navigate('home')">  
+            <img src="https://i.ibb.co/VWS7JthK/In-Shot-20260519-214153045.png" alt="IT Cabinet Brand Identity Graphic">  
+            <span class="nav-brand-text">IT Cabinet</span>  
+        </div>  
+          
+        <div class="nav-links">  
+            <a class="nav-link" data-target="home">Home</a>  
+            <a class="nav-link" data-target="services">Services</a>  
+            <a class="nav-link" data-target="products">Products</a>  
+            <a class="nav-link" data-target="about">About Us</a>  
+            <a class="nav-link" data-target="contact">Contact</a>  
+        </div>  
+  
+        <div class="nav-controls">  
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">  
+                <span class="material-icons" id="theme-icon">dark_mode</span>  
+            </button>  
+            <button class="icon-btn hamburger" id="mobile-menu-btn" aria-label="Open Menu">  
+                <span class="material-icons">menu</span>  
+            </button>  
+        </div>  
+    </nav>  
+  
+    <!-- Fullscreen Mobile Menu -->  
+    <div class="mobile-menu-overlay" id="mobile-menu">  
+        <button class="mobile-menu-close" id="mobile-close-btn">  
+            <span class="material-icons">close</span>  
+        </button>  
+        <div class="mobile-nav-links">  
+            <a class="mobile-nav-link" data-target="home">Home</a>  
+            <a class="mobile-nav-link" data-target="services">Services</a>  
+            <a class="mobile-nav-link" data-target="products">Products</a>  
+            <a class="mobile-nav-link" data-target="about">About Us</a>  
+            <a class="mobile-nav-link" data-target="contact">Contact</a>  
+        </div>  
+    </div>  
+  
+    <!-- Main SPA Container -->  
+    <main>  
+        <!-- ==========================================================================  
+             PAGE: HOME  
+             ========================================================================== -->  
+        <section id="home" class="page-section active">  
+            <div class="container section-padding">  
+                <div class="grid-2">  
+                    <div class="scroll-reveal">  
+                        <h1>Your Problem <span class="text-accent">Our Solution.</span></h1>  
+                        <p class="text-muted">  
+                            A hardware shop sells hammers and nails — physical tools for physical environments. We sell technology solutions. We are the digital shop you visit when you have a problem that technology can solve.  
+                        </p>  
+                        <a href="#" class="btn-primary" onclick="navigate('contact'); return false;">Book A Consultation</a>  
+                    </div>  
+                    <div class="image-wrapper scroll-reveal parallax-element" data-speed="-0.1">  
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Technology Network">  
+                    </div>  
+                </div>  
+            </div>  
+  
+            <div class="container section-padding">  
+                <div class="scroll-reveal">  
+                    <h2>We Build<br><span class="text-accent">Capability.</span></h2>  
+                    <p class="text-muted">The psychology of progress is simple: remove friction. We identify your operational roadblocks and engineer the exact digital tool required to eliminate them.</p>  
+                </div>  
+                  
+                <div class="grid-3" style="margin-top: 89px;">  
+                    <div class="card scroll-reveal">  
+                        <span class="material-icons card-icon">school</span>  
+                        <h3>School has no management system</h3>  
+                        <p>Administration is drowning in paperwork. Data is lost. Communication with parents is fragmented.</p>  
+                        <p class="text-accent" style="font-weight: bold;">We deploy KLINTON to automate their entire ecosystem.</p>  
+                    </div>  
+                      
+                    <div class="card scroll-reveal" style="transition-delay: 0.2s;">  
+                        <span class="material-icons card-icon">language</span>  
+                        <h3>Business has no online presence</h3>  
+                        <p>Potential clients search for services but find nothing. Credibility drops. Competitors win.</p>  
+                        <p class="text-accent" style="font-weight: bold;">We architect and build their high-performance website.</p>  
+                    </div>  
+                      
+                    <div class="card scroll-reveal" style="transition-delay: 0.4s;">  
+                        <span class="material-icons card-icon">memory</span>  
+                        <h3>Organization needs AI integration</h3>  
+                        <p>Repetitive tasks consume human capital. Decisions are made without data intelligence.</p>  
+                        <p class="text-accent" style="font-weight: bold;">We build custom AI systems to accelerate productivity.</p>  
+                    </div>  
+                </div>  
+            </div>  
+  
+            <div class="parallax-window" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80');">  
+                <div class="parallax-overlay"></div>  
+                <div class="parallax-content scroll-reveal">  
+                    <h2>We fix problems using technology.</h2>  
+                    <p style="font-size: 34px;">That is IT Cabinet.</p>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- ==========================================================================  
+             PAGE: SERVICES  
+             ========================================================================== -->  
+        <section id="services" class="page-section">  
+            <div class="container section-padding">  
+                <div class="scroll-reveal" style="text-align: center; max-width: 800px; margin: 0 auto 144px auto;">  
+                    <h1>Our <span class="text-accent">Services</span></h1>  
+                    <p class="text-muted">We do not guess. We engineer. Every service we offer is designed to serve a singular purpose: driving measurable growth and operational efficiency for your business.</p>  
+                </div>  
+  
+                <div class="grid-2 scroll-reveal" style="margin-bottom: 144px;">  
+                    <div class="image-wrapper">  
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Website Building">  
+                    </div>  
+                    <div>  
+                        <span class="material-icons card-icon">desktop_windows</span>  
+                        <h2>Website Building</h2>  
+                        <p>In the modern economy, a business without a website is a business that does not exist. We design and develop web platforms that act as your 24/7 digital salesperson.</p>  
+                        <p class="text-muted">From fast-loading single-page applications to complex e-commerce architectures, we ensure your digital storefront commands authority. We utilize the latest frameworks to guarantee zero friction for your users.</p>  
+                    </div>  
+                </div>  
+  
+                <div class="grid-2 scroll-reveal" style="margin-bottom: 144px;">  
+                    <div style="order: 2;">  
+                        <div class="image-wrapper">  
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="App Development">  
+                        </div>  
+                    </div>  
+                    <div style="order: 1;">  
+                        <span class="material-icons card-icon">smartphone</span>  
+                        <h2>App Development</h2>  
+                        <p>Someone has a great app idea. We turn that abstract concept into a native, scalable experience.</p>  
+                        <p class="text-muted">Mobile applications require deep psychological understanding of user interfaces. We map out user journeys that create habit-forming experiences. Whether iOS or Android, we write clean, maintainable code that scales with your growing user base.</p>  
+                    </div>  
+                </div>  
+  
+                <div class="grid-2 scroll-reveal" style="margin-bottom: 144px;">  
+                    <div class="image-wrapper">  
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Logo Design">  
+                    </div>  
+                    <div>  
+                        <span class="material-icons card-icon">brush</span>  
+                        <h2>Logo Design</h2>  
+                        <p>Brand identity is not about making things look pretty. It is about establishing trust in a fraction of a second.</p>  
+                        <p class="text-muted">Company needs a logo. We design a visual anchor that communicates your core values instantly. We strip away the unnecessary, focusing strictly on geometric precision and color psychology to ensure your brand remains memorable in a crowded market.</p>  
+                    </div>  
+                </div>  
+  
+                <div class="grid-2 scroll-reveal">  
+                    <div style="order: 2;">  
+                        <div class="image-wrapper">  
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI System Integration">  
+                        </div>  
+                    </div>  
+                    <div style="order: 1;">  
+                        <span class="material-icons card-icon">psychology</span>  
+                        <h2>AI System Integration</h2>  
+                        <p>The future belongs to those who automate intelligently. Organization needs AI tools. We build the exact system required to give you an unfair advantage.</p>  
+                        <p class="text-muted">We deploy machine learning models and integrate large language models into your existing workflows. Reduce operational costs, enhance decision-making speeds, and eliminate human error from repetitive tasks.</p>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- ==========================================================================  
+             PAGE: PRODUCTS (KLINTON)  
+             ========================================================================== -->  
+        <section id="products" class="page-section">  
+            <div class="container section-padding">  
+                <div class="scroll-reveal" style="text-align: center; max-width: 800px; margin: 0 auto 89px auto;">  
+                    <span class="material-icons" style="font-size: 89px; color: var(--color-royal-blue); margin-bottom: 34px;">menu_book</span>  
+                    <h1>KLINTON</h1>  
+                    <p style="font-size: 34px; font-weight: 700; margin-bottom: 21px;">The Ultimate School Management Ecosystem</p>  
+                    <p class="text-muted">Our flagship product is already solving real school problems across Tanzania.</p>  
+                </div>  
+  
+                <div class="grid-2 scroll-reveal" style="margin-bottom: 144px;">  
+                    <div>  
+                        <h2>Why We Built <span class="text-accent">KLINTON</span></h2>  
+                        <p>We observed a critical failure point in local education sectors: brilliant educators were spending countless hours on administrative friction instead of teaching.</p>  
+                        <p class="text-muted">KLINTON was engineered specifically for the Tanzanian landscape. It eliminates lost records, automates fee tracking, and digitizes grading. It provides absolute transparency for school owners, peace of mind for parents, and efficiency for teachers.</p>  
+                        <ul style="list-style: none; margin-top: 34px;">  
+                            <li style="display: flex; align-items: center; gap: 13px; margin-bottom: 13px;">  
+                                <span class="material-icons text-accent">check_circle</span>  
+                                <span>Zero complex onboarding</span>  
+                            </li>  
+                            <li style="display: flex; align-items: center; gap: 13px; margin-bottom: 13px;">  
+                                <span class="material-icons text-accent">check_circle</span>  
+                                <span>Offline capable data caching</span>  
+                            </li>  
+                            <li style="display: flex; align-items: center; gap: 13px; margin-bottom: 13px;">  
+                                <span class="material-icons text-accent">check_circle</span>  
+                                <span>Automated financial reporting</span>  
+                            </li>  
+                        </ul>  
+                    </div>  
+                    <div class="image-wrapper">  
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Students in Classroom">  
+                    </div>  
+                </div>  
+  
+                <div class="parallax-window" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80');">  
+                    <div class="parallax-overlay"></div>  
+                    <div class="parallax-content scroll-reveal" style="max-width: 800px; margin: 0 auto;">  
+                        <span class="material-icons" style="font-size: 55px; margin-bottom: 21px;">format_quote</span>  
+                        <h3 style="margin-bottom: 21px;">KLINTON transformed our school's operation entirely. What used to take weeks of paperwork is now accessible with a single click.</h3>  
+                        <p style="font-weight: 700;">- Proof of Efficacy</p>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- ==========================================================================  
+             PAGE: ABOUT US  
+             ========================================================================== -->  
+        <section id="about" class="page-section">  
+            <div class="container section-padding">  
+                <div class="grid-2 scroll-reveal">  
+                    <div class="image-wrapper">  
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team Collaboration">  
+                    </div>  
+                    <div>  
+                        <h1>Built in <span class="text-accent">Tanzania</span></h1>  
+                        <p>We are not a distant, disconnected entity. We are built in Tanzania. We intimately understand the local business environment, the infrastructural challenges, and the specific pain points of African enterprises.</p>  
+                          
+                        <div class="card" style="margin-top: 55px;">  
+                            <span class="material-icons card-icon" style="margin-bottom: 13px;">payments</span>  
+                            <h3>Radical Affordability</h3>  
+                            <p class="text-muted">High-tier technology should not be gatekept by exorbitant costs. We price our solutions specifically for African businesses and schools, ensuring maximum ROI without compromising on architectural integrity.</p>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <div class="scroll-reveal" style="margin-top: 144px; text-align: center;">  
+                    <h2>Our Name <span class="text-accent">Explained</span></h2>  
+                    <div class="grid-3" style="margin-top: 89px;">  
+                        <div class="card">  
+                            <h3 class="text-accent">IT</h3>  
+                            <p>Information Technology.</p>  
+                            <p class="text-muted">This represents everything digital and software related. The foundation of modern problem solving.</p>  
+                        </div>  
+                        <div class="card">  
+                            <h3 class="text-accent">Cabinet</h3>  
+                            <p>A structured repository.</p>  
+                            <p class="text-muted">A cabinet holds valuable tools, keeping them organized and immediately ready to use when a problem arises.</p>  
+                        </div>  
+                        <div class="card">  
+                            <h3 class="text-accent">Together</h3>  
+                            <p>The Digital Shop.</p>  
+                            <p class="text-muted">An organized house of powerful technology tools ready to serve anyone who needs them.</p>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- ==========================================================================  
+             PAGE: CONTACT  
+             ========================================================================== -->  
+        <section id="contact" class="page-section">  
+            <div class="container section-padding">  
+                <div class="grid-2">  
+                    <div class="scroll-reveal">  
+                        <h1>Start the <span class="text-accent">Process</span></h1>  
+                        <p style="font-size: 34px; font-weight: 700; margin-bottom: 34px;">No complicated processes.</p>  
+                        <p class="text-muted">Just book, and we handle everything. Tell us what problem you are facing, and our engineers will devise the perfect technological solution.</p>  
+                          
+                        <div style="margin-top: 89px;">  
+                            <div style="display: flex; align-items: center; gap: 21px; margin-bottom: 34px;">  
+                                <span class="material-icons text-accent" style="font-size: 34px;">location_on</span>  
+                                <div>  
+                                    <h4 style="margin-bottom: 5px;">Location</h4>  
+                                    <p class="text-muted" style="margin: 0;">Dar es Salaam, Tanzania</p>  
+                                </div>  
+                            </div>  
+                            <div style="display: flex; align-items: center; gap: 21px; margin-bottom: 34px;">  
+                                <span class="material-icons text-accent" style="font-size: 34px;">email</span>  
+                                <div>  
+                                    <h4 style="margin-bottom: 5px;">Email Us</h4>  
+                                    <p class="text-muted" style="margin: 0;">solutions@itcabinet.tz</p>  
+                                </div>  
+                            </div>  
+                            <div style="display: flex; align-items: center; gap: 21px;">  
+                                <span class="material-icons text-accent" style="font-size: 34px;">phone</span>  
+                                <div>  
+                                    <h4 style="margin-bottom: 5px;">Direct Line</h4>  
+                                    <p class="text-muted" style="margin: 0;">+255 Technology</p>  
+                                </div>  
+                            </div>  
+                        </div>  
+                    </div>  
+  
+                    <div class="card scroll-reveal">  
+                        <form onsubmit="event.preventDefault(); alert('Request submitted successfully. Our team will contact you shortly.');">  
+                            <div class="form-group">  
+                                <input type="text" class="form-control" placeholder="Your Name or Company" required>  
+                            </div>  
+                            <div class="form-group">  
+                                <input type="email" class="form-control" placeholder="Email Address" required>  
+                            </div>  
+                            <div class="form-group">  
+                                <select class="form-control" required style="appearance: none;">  
+                                    <option value="" disabled selected>Select Your Problem</option>  
+                                    <option value="school">School needs KLINTON</option>  
+                                    <option value="website">Need a Website</option>  
+                                    <option value="app">Have an App Idea</option>  
+                                    <option value="logo">Need Logo Design</option>  
+                                    <option value="ai">Require AI Systems</option>  
+                                    <option value="other">Other Technical Problem</option>  
+                                </select>  
+                            </div>  
+                            <div class="form-group">  
+                                <textarea class="form-control" placeholder="Describe your operational bottleneck..." required></textarea>  
+                            </div>  
+                            <button type="submit" class="btn-primary" style="width: 100%;">Book Consultation</button>  
+                        </form>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+    </main>  
+  
+    <!-- ==========================================================================  
+         JAVASCRIPT LOGIC  
+         ========================================================================== -->  
+    <script>  
+        const themeToggleBtn = document.getElementById('theme-toggle');  
+        const themeIcon = document.getElementById('theme-icon');  
+        const htmlElement = document.documentElement;  
+  
+        function setTheme(theme) {  
+            htmlElement.setAttribute('data-theme', theme);  
+            localStorage.setItem('theme', theme);  
+            themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';  
+        }  
+  
+        function initTheme() {  
+            const savedTheme = localStorage.getItem('theme');  
+            if (savedTheme) {  
+                setTheme(savedTheme);  
+            } else {  
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;  
+                setTheme(prefersDark ? 'dark' : 'light');  
+            }  
+        }  
+  
+        themeToggleBtn.addEventListener('click', () => {  
+            const currentTheme = htmlElement.getAttribute('data-theme');  
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');  
+        });  
+  
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {  
+            if (!localStorage.getItem('theme')) {  
+                setTheme(e.matches ? 'dark' : 'light');  
+            }  
+        });  
+  
+        initTheme();  
+  
+        const pages = document.querySelectorAll('.page-section');  
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');  
+  
+        function navigate(pageId, pushToHistory = true) {  
+            const targetPage = document.getElementById(pageId);  
+            if (!targetPage) return;  
+  
+            pages.forEach(p => p.classList.remove('active'));  
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => link.classList.remove('active'));  
+  
+            targetPage.classList.add('active');  
+            document.querySelectorAll(`[data-target="${pageId}"]`).forEach(link => link.classList.add('active'));  
+  
+            if (pushToHistory) {  
+                window.history.pushState({ page: pageId }, '', `?page=${pageId}`);  
+            }  
+  
+            window.scrollTo({ top: 0, behavior: 'instant' });  
+            mobileMenu.classList.remove('active');  
+            
+            // Critical solution fix for elements disappearing upon fast route transitions
+            refreshScrollReveal();  
+        }  
+  
+        navLinks.forEach(link => {  
+            link.addEventListener('click', (e) => {  
+                e.preventDefault();  
+                const target = link.getAttribute('data-target');  
+                navigate(target);  
+            });  
+        });  
+  
+        window.addEventListener('popstate', (e) => {  
+            const pageId = e.state?.page || 'home';  
+            navigate(pageId, false);  
+        });  
+  
+        function initRouter() {  
+            const params = new URLSearchParams(window.location.search);  
+            const initialPage = params.get('page') || 'home';  
+            navigate(initialPage, false);  
+            window.history.replaceState({ page: initialPage }, '', `?page=${initialPage}`);  
+        }  
+  
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');  
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');  
+        const mobileMenu = document.getElementById('mobile-menu');  
+  
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('active'));  
+        mobileCloseBtn.addEventListener('click', () => mobileMenu.classList.remove('active'));  
+  
+        const revealElements = document.querySelectorAll('.scroll-reveal');  
+          
+        const revealObserver = new IntersectionObserver((entries) => {  
+            entries.forEach(entry => {  
+                if (entry.isIntersecting) {  
+                    entry.target.classList.add('visible');  
+                }  
+            });  
+        }, {  
+            root: null,  
+            threshold: 0.05,  
+            rootMargin: "0px 0px 50px 0px"  
+        });  
+  
+        function refreshScrollReveal() {  
+            revealElements.forEach(el => {  
+                el.classList.remove('visible');  
+                revealObserver.unobserve(el);  
+            });  
+            
+            // Instantly reveal elements within the visible viewport on active route
+            setTimeout(() => {  
+                revealElements.forEach(el => {  
+                    const rect = el.getBoundingClientRect();  
+                    if (rect.top >= 0 && rect.top <= window.innerHeight) {  
+                        el.classList.add('visible');  
+                    }  
+                    revealObserver.observe(el);  
+                });  
+            }, 50);  
+        }  
+  
+        window.addEventListener('scroll', () => {  
+            const scrolled = window.scrollY;  
+            const activePage = document.querySelector('.page-section.active');  
+            if (!activePage) return;  
+  
+            const activeParallaxElements = activePage.querySelectorAll('.parallax-element');  
+            activeParallaxElements.forEach(el => {  
+                const speed = parseFloat(el.getAttribute('data-speed')) || 0;  
+                el.style.transform = `translateY(${scrolled * speed}px)`;  
+            });  
+        });  
+  
+        window.addEventListener('DOMContentLoaded', () => {  
+            initRouter();  
+        });  
+    </script>  
+</body>  
+</html>
